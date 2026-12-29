@@ -1,47 +1,48 @@
-# CS453 - Individual AI Project
+# CS453 AI Project - Campus Delivery Agent
 
-Choose ONE: Campus Delivery Agent, After-Hours Cleaning Robot, or Library Retrieval Agent. Work independently for two weeks using Colab and your own private GitHub repository. Several students may choose the same story.
+**Student:** [Ali Amer Ali Dudd] (ID: 09225521)  
+**GitHub username:** m09225521-ship-it  
+**Project choice:** Campus Delivery Agent  
+**Assigned variant:** Variant 2 | Start: S | Target: E | Removed edge: ('C', 'F')
 
-[Create your private project copy](https://github.com/AliElzaileek/cs453-ai-project-starter/generate)
+## Open the notebook
 
-## Current update - Phase 2 (replacement v2.0)
+[Open in Colab](https://colab.research.google.com/github/m09225521-ship-it/Ali_Amer_09225521/blob/master/project.ipynb)
 
-After **Lab 10**, complete [Phase 2: Prepare Mission Data](updates/phase2/README.md). This replaces the old rules/Bayes Phase 2. Add the new notebook to your **existing private repository** as `phase2_data.ipynb`; keep `project.ipynb` and your Phase 1 submitted commit. Template copies do not update automatically: follow the linked download/save instructions. Retain any old reasoning work and follow Classroom for credit/deadline arrangements.
+Private repositories require authorized access; this link does not make the project public.
 
-Prepare synthetic mission data, use a fixed 70/15/15 split and draw one training-data chart. No classifier or accuracy score is required yet. [Lab 10 study notebook](references/ml-foundations.ipynb) | [Dataset notes](updates/phase2/DATA_NOTES.md)
+## Task and scope
 
-The original two-week instructions below describe Phase 1, not a new deadline for Phase 2.
+The Campus Delivery Agent starts at location `S` carrying a parcel and must navigate an 8-node undirected campus graph (unit-cost roads) to reach the target building `E` and legally execute the `deliver` action. Scope limits: unit-cost roads only, static deterministic environment without obstacles, and a single parcel delivery per mission.
 
-## Start here
+## Files and environment
 
-1. On the professor's starter repository select **Use this template > Create a new repository**; choose **Private** and name your copy `cs453-ai-project`. Do not fork the public starter or submit a branch to it.
-2. Invite the professor using GitHub username `AliElzaileek`. Work can begin while the invitation is pending.
-3. Read [the student guide](docs/student-guide.pdf) and [GitHub + Colab instructions](docs/github-colab-guide.md). Their manual repository/upload setup is an alternative; with this template, project.ipynb is already included.
-4. Open [project.ipynb](project.ipynb) in Colab through authorized GitHub access, or download it and upload to Colab. Enter your own ID as text, preserving leading zeros, and choose your project.
-5. Complete your README using [the student README template](docs/STUDENT_README_TEMPLATE.md); update its Colab link to your own account/repo.
+- `project.ipynb`: agent simulator, BFS, A*, assigned mission outputs and explanations.
+- `README.md`: overview and run instructions.
 
-## Required work
+Python 3 / Colab CPU. Uses only Python's standard library (`copy`, `collections`, `heapq`, `platform`).
 
-- Task 1: PEAS and environment.
-- Task 2: representation.
-- Task 4: legal simulator and service action.
-- Task 5: BFS (uninformed), explanation and assigned mission output.
-- Task 6: A* (informed), supplied heuristic explanation and assigned mission output.
-- Tasks 10-11: sources/help disclosure and submission checklist.
+## Run steps
 
-Original task numbers are retained. Tasks 3, 7, 8 and 9 are removed. No Day 7 checkpoint, standalone ten-case test table, results section or limitations essay is required. Code must still run correctly.
+1. Open `project.ipynb` in Colab using authorized GitHub access, or download it and use Colab's Upload tab.
+2. No extra file uploads are required; the initial graph is defined in code.
+3. Restart the session and run all cells in order (`Runtime > Restart session and run all`). Inspect the assigned mission outputs for Variant 2 (`S -> E`).
 
-Week 1: model, simulator and BFS. Week 2: A*, explanation, README and clean execution. No physical robot, website, paid API or GPU is needed.
+## Progress
 
-## Study references
+| Milestone | Status | Evidence |
+|---|---|---|
+| Setup | Completed | Workbook configured with Student ID `09225521` |
+| Agent and simulator | Completed | Legal actions (`move`, `deliver`) and task goal |
+| BFS baseline | Completed | Working uninformed search and assigned mission (`S -> E`) |
+| A* search | Completed | Working informed search with supplied admissible heuristic |
 
-- [Graph search STUDENT notebook](references/graph-search.ipynb)
-- [Informed search STUDENT notebook](references/informed-search.ipynb)
+## Search methods
 
-These are supplied course study material. Cite adaptations and explain your own work. Do not copy classmates' code or outputs; disclose permitted AI assistance and your verification.
+- **BFS (uninformed):** Uses a FIFO queue and visited tracking to explore layer by layer without a heuristic, guaranteeing a minimum-move path on this unit-cost graph.
+- **A* (informed):** Uses a priority queue ordered by `f(n) = g(n) + h(n)` with the supplied admissible `HEURISTICS` table (shortest distances in the original graph before edge `C-F` was removed).
 
-## Save and submit
+## Sources and assistance
 
-Explicitly save progress from Colab to **your own private repository**, not to this public starter. Drive autosave does not update GitHub. Use the download/upload fallback if integration fails.
-
-Reopen the committed notebook in a fresh Colab session and verify it runs. Submit your **repository URL and final commit URL** in the Google Classroom assignment, then select **Turn in**. The due date/time is announced there; invite GitHub username `AliElzaileek`. This repository does not issue extra deadlines or marks. The full course project continues after the professor returns.
+- Used the supplied `REFERENCE_GRAPH`, `VARIANTS`, `make_variant`, and `HEURISTICS` table from the CS453 two-week project workbook.
+- Used an AI assistant to help structure the PEAS description, simulator validation logic, BFS, and A* implementations, then ran and verified all outputs in Colab.
